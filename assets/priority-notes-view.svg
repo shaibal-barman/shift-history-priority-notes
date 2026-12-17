@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Priority notes and dependencies</title>
+  <desc id="desc">A time-limited priority note and a dependency between Network Engineering and Development.</desc>
+  <rect width="1440" height="900" fill="#f5f7fa"/>
+  <rect width="1440" height="74" fill="#fff"/>
+  <path d="M0 73.5H1440" stroke="#dce2e9"/>
+  <text x="58" y="42" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="1.5" fill="#172434">GUARDVISION</text>
+  <text x="1382" y="42" font-family="Arial,sans-serif" font-size="11" text-anchor="end" letter-spacing=".8" fill="#667585">SAMPLE DATA</text>
+  <rect x="40" y="104" width="1360" height="746" rx="8" fill="#fff" stroke="#dce2e9"/>
+  <text x="78" y="153" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.3" fill="#54708b">SHIFT HANDOVER</text>
+  <text x="78" y="199" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#172434">Priority notes &amp; dependencies</text>
+  <text x="78" y="229" font-family="Arial,sans-serif" font-size="14" fill="#607080">Keep important instructions and blocked work visible.</text>
+  <rect x="78" y="270" width="630" height="500" rx="6" fill="#fff" stroke="#dce2e9"/>
+  <text x="110" y="314" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#172434">Pinned priority note</text>
+  <rect x="110" y="349" width="566" height="185" rx="5" fill="#f8fafc" stroke="#e1e6ec"/>
+  <rect x="130" y="371" width="4" height="141" rx="2" fill="#426f9e"/>
+  <text x="153" y="381" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#426f9e">PINNED · TIME-LIMITED</text>
+  <text x="153" y="417" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172434">Site connectivity issue</text>
+  <text x="153" y="447" font-family="Arial,sans-serif" font-size="13" fill="#516174">Network Engineering is checking the site connection.</text>
+  <text x="153" y="470" font-family="Arial,sans-serif" font-size="13" fill="#516174">Device follow-up resumes after connectivity is restored.</text>
+  <text x="153" y="503" font-family="Arial,sans-serif" font-size="11" fill="#718092">Manufacturing · Plant 02</text>
+  <path d="M110 572H676" stroke="#e1e6ec"/>
+  <text x="110" y="615" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#54708b">NOTE DURATION</text>
+  <text x="110" y="645" font-family="Arial,sans-serif" font-size="14" fill="#172434">Selected period · Automatic unpin / expiry</text>
+  <rect x="734" y="270" width="628" height="500" rx="6" fill="#fff" stroke="#dce2e9"/>
+  <text x="766" y="314" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#172434">Cross-team dependency</text>
+  <rect x="766" y="349" width="564" height="132" rx="5" fill="#f7f9fb" stroke="#e1e6ec"/>
+  <text x="790" y="382" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#54708b">NETWORK ENGINEERING</text>
+  <text x="790" y="416" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172434">Site connectivity issue</text>
+  <text x="790" y="445" font-family="Arial,sans-serif" font-size="12" fill="#607080">Restore the connection before device follow-up.</text>
+  <path d="M1048 481V518" stroke="#96a5b4" stroke-width="1.5"/>
+  <path d="M1042 511L1048 520L1054 511" fill="none" stroke="#96a5b4" stroke-width="1.5"/>
+  <rect x="766" y="530" width="564" height="132" rx="5" fill="#f7f9fb" stroke="#e1e6ec"/>
+  <text x="790" y="563" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#54708b">DEVELOPMENT</text>
+  <text x="790" y="597" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172434">Device follow-up on hold</text>
+  <text x="790" y="626" font-family="Arial,sans-serif" font-size="12" fill="#607080">Resume when the site connection returns.</text>
+</svg>
