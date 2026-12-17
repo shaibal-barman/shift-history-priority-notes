@@ -71,7 +71,7 @@ select,input{min-height:35px;padding:7px 10px;border:1px solid #cfd8e1;border-ra
 </div>
 <form class="form" id="note-form"><label for="note-input">Add a priority note</label><input id="note-input" name="note" maxlength="140" placeholder="Write a short handover instruction" required>
 <div class="form-row"><select id="note-duration" aria-label="Note duration"><option value="30">30 seconds · demo</option><option value="60">1 minute · demo</option><option value="120">2 minutes · demo</option></select><button class="primary" type="submit">Pin note</button></div>
-<p class="help">Demo durations are shortened to show automatic expiry.</p></form>
+<p class="help">Selected duration · Automatic unpin / expiry. Demo durations are shortened to show the behaviour.</p></form>
 </section>
 <section class="box" aria-labelledby="dependency-heading"><h3 id="dependency-heading">Cross-team dependency</h3>
 <div class="dependency"><div class="step"><small>NETWORK ENGINEERING</small><strong>Site connectivity issue</strong><span>Restore the connection before device follow-up.</span></div>
@@ -129,7 +129,7 @@ document.querySelectorAll("[data-range]").forEach(button=>button.addEventListene
 industryFilter.addEventListener("change",renderActivities);
 document.getElementById("note-form").addEventListener("submit",event=>{event.preventDefault();const input=document.getElementById("note-input"),text=input.value.trim();if(!text)return;
 const durationSeconds=Number(document.getElementById("note-duration").value);if(![30,60,120].includes(durationSeconds))return;
-temporaryNotes.push({text,expiresAt:Date.now()+durationSeconds*1000});input.value="";selectPanel("notes");renderTemporaryNotes();if(noteTimer===null)noteTimer=window.setInterval(tickNotes,1000)});
+temporaryNotes.push({text,expiresAt:Date.now()+durationSeconds*1000});input.value="";selectPanel("notes");renderTemporaryNotes();if(noteTimer===null)noteTimer=window.setInterval(tickNotes, 1000)});
 renderActivities();
 })();
 </script>
