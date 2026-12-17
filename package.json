@@ -1,0 +1,8 @@
+{
+  "name": "shift-history-priority-notes",
+  "version": "1.0.0",
+  "description": "Case study and interactive demo for a shift history and priority notes feature.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
