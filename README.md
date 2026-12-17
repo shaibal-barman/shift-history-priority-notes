@@ -1,26 +1,26 @@
 # Shift History & Priority Notes
 
-*A 0-to-1 feature delivery case study from my work at GuardVision.*
+*A feature delivery case study from my work at GuardVision.*
 
 **Role:** Supervisor · **Period:** October 2022 – February 2026
 
-GuardVision's video-surveillance platform supported customers in different operating environments, including manufacturing, showrooms, supermarkets, hospitals, hotels, and other industries.
+GuardVision's core business supported U.S. property-preservation operations. The service ran 24/7 across three eight-hour shifts. During busy periods, teams could be handling more than 100 incidents, so verbal handover alone could not reliably carry every site instruction, alert detail, unresolved item, and cross-team blocker.
 
 ## The problem
 
-The operation ran 24/7 across three eight-hour shifts. Shift logs and handover records already existed, and Team Leaders and Supervisors could review them. Monitoring Operators, however, did not have a clear priority-wise view of previous-shift activity. During busy periods, teams could be handling more than 100 incidents, making it difficult to pass every site instruction, alert detail, unresolved item, and cross-team blocker through verbal handover alone.
+Shift logs and handover records existed, and Team Leaders and Supervisors could review them. Monitoring Operators, however, did not have a clear priority-wise view of previous-shift activity and recent history. Important context could be missed or repeated when the next shift started work.
 
-> The records existed. The gap was making the right history and priorities visible to the people who needed them.
+> The records existed. The gap was making the right history and priorities visible to the people doing the work.
 
 ## My contribution
 
-I identified the operational gap using customer conversations, site responses, incident patterns, audit reports, team performance, and input from team members. I defined the requirements and feature scope, designed the information structure and initial layout, created and demonstrated the first prototype, set the UAT focus, and followed the feature through launch and post-launch monitoring. Developers implemented the production feature.
+I identified the gap through customer conversations, site responses, incident patterns, audit reports, team performance, and input from team members. I defined the problem, requirements, feature scope, and information structure; created and demonstrated the initial prototype; set the UAT focus; and followed the feature through launch and post-launch monitoring. Developers implemented the production feature.
 
 ## What the feature brought together
 
-- Previous-shift activity organised by hour, with daily, weekly, and monthly history.
-- Customer, site, and device context alongside each event.
-- Handled, unresolved, and attention-required statuses.
+- Previous-shift activity organised by hour, with recent history available for context.
+- Customer, site, and device details alongside each event.
+- Three clear states: handled, unresolved, and attention required.
 - Shared notes, pending work, and cross-team dependencies.
 - Priority notes pinned for a selected duration, then automatically unpinned or expired.
 
@@ -32,15 +32,15 @@ I identified the operational gap using customer conversations, site responses, i
 
 ![Priority notes and dependencies](assets/priority-notes-view.svg)
 
-The screens and site entries are examples recreated to explain the feature workflow.
+The screens use generic sample client and site entries.
 
 ## Interactive prototype
 
-Download [`prototype/index.html`](prototype/index.html) and open it in a browser. Switch between shift history and priority notes, change the history range, filter customer environments, and add a temporary note to see its expiry behaviour.
+Download the [prototype HTML](prototype/index.html) and open it in a browser. Switch between shift history and priority notes, review the sample handover entries, and add a temporary note to see its expiry behaviour.
 
 ## UAT and release
 
-I focused UAT on whether operators could find previous-shift context, understand an event's customer/site/device context, distinguish handled from unresolved or attention-required work, identify cross-team blockers, and recognise when a time-limited note was no longer current. I was involved in UAT observations, production launch, and post-launch monitoring.
+I focused UAT on whether operators could find previous-shift context, understand an event's customer/site/device details, distinguish handled from unresolved or attention-required work, identify cross-team blockers, and recognise when a time-limited note was no longer current. I was involved in UAT observations, production launch, and post-launch monitoring.
 
 I do not have a verified before-and-after metric for this feature, so I have not assigned it a numerical impact claim.
 
