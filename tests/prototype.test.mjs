@@ -22,8 +22,10 @@ test('screens use restrained GuardVision branding and sample labels', () => {
 test('sample entries use generic client and site labels', () => {
   for (const content of [html, svgHistory, svgNotes]) {
     assert.doesNotMatch(content, /Manufacturing|Showroom|Supermarket|Hospital|Hotel/);
-    assert.match(content, /Client 0[1-5]/);
   }
+  assert.match(html, /Client 0[1-5]/);
+  assert.match(svgHistory, /Client 0[1-5]/);
+  assert.match(svgNotes, /Client 02/);
 });
 
 test('history reflects previous-shift activity and recent context without invented date ranges', () => {
