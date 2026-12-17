@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shift history and priority notes prototype.">
+<title>Shift History &amp; Priority Notes</title>
+<style>
+:root{color-scheme:light;--ink:#172434;--muted:#657486;--line:#dce3ea;--soft:#f5f7fa;--blue:#426f9e;--green:#28624b;--amber:#8c5b12;--red:#a14230;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink)}button,select,input{font:inherit}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #98b8d7;outline-offset:2px}
+.topbar{height:62px;padding:0 max(20px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-size:14px;font-weight:750;letter-spacing:.12em}.sample{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+main{width:min(1180px,calc(100% - 36px));margin:28px auto 48px}.eyebrow{margin:0 0 8px;color:#54708b;font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+h1{margin:0;font-size:clamp(27px,4vw,35px);letter-spacing:-.035em}.intro-copy{margin:9px 0 20px;color:var(--muted);font-size:14px;line-height:1.5}
+.workspace{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}.tabs{display:flex;gap:22px;padding:0 22px;border-bottom:1px solid var(--line)}
+.tab{height:52px;padding:0 2px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-size:13px;font-weight:650;cursor:pointer}
+.tab[aria-selected="true"]{border-bottom-color:var(--blue);color:var(--ink)}.panel{padding:22px}.panel[hidden]{display:none}
+.heading{display:flex;justify-content:space-between;gap:14px;margin-bottom:16px}.heading h2{margin:0;font-size:19px}.heading p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.filters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:11px;margin-bottom:14px;background:#f7f9fb;border:1px solid #e5eaf0;border-radius:4px}
+.ranges{display:flex;flex-wrap:wrap;gap:4px}.range{padding:7px 10px;border:1px solid transparent;border-radius:4px;background:none;color:var(--muted);font-size:12px;cursor:pointer}
+.range[aria-pressed="true"]{background:#eef3f8;border-color:#d5e1ec;color:#284967;font-weight:700}
+select,input{min-height:35px;padding:7px 10px;border:1px solid #cfd8e1;border-radius:4px;background:#fff;color:var(--ink);font-size:12px}.filter{min-width:190px}
+.table{border:1px solid var(--line);border-radius:4px;overflow:hidden}.thead,.event{display:grid;grid-template-columns:70px minmax(120px,1fr) minmax(220px,2fr) minmax(135px,1.1fr) 130px;gap:12px;align-items:center;padding:12px 14px}
+.thead{background:#fafbfd;color:#68798a;font-size:9px;font-weight:750;letter-spacing:.09em}.event{min-height:66px;border-top:1px solid #edf0f3;font-size:12px}
+.time{font-weight:700;font-variant-numeric:tabular-nums}.site strong,.activity strong{display:block;font-size:12px}.site span,.activity span{display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.4}
+.owner{font-size:11px;color:#405267}.status{justify-self:start;padding:5px 7px;border-radius:999px;font-size:9px;font-weight:750;white-space:nowrap}
+.handled{color:var(--green);background:#e8f2ed}.unresolved{color:var(--amber);background:#fff3df}.attention{color:var(--red);background:#fff0ec}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}
+.notes{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}.box{padding:17px;border:1px solid var(--line);border-radius:4px}.box h3{margin:0;font-size:14px}
+.note{position:relative;margin-top:13px;padding:14px 15px 14px 17px;background:#f8fafc;border:1px solid #e1e6ec;border-radius:4px}.note:before{content:"";position:absolute;inset:11px auto 11px 0;width:3px;background:var(--blue);border-radius:2px}
+.kicker{color:var(--blue);font-size:9px;font-weight:750;letter-spacing:.09em}.note h4{margin:7px 0 5px;font-size:13px}.note p{margin:0;color:#56677a;font-size:11px;line-height:1.5}.meta,.help{margin-top:9px;color:var(--muted);font-size:10px}
+.form{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.form label{display:block;margin-bottom:6px;color:#4b5e72;font-size:11px;font-weight:650}.form input{width:100%}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.primary{min-height:35px;border:0;border-radius:4px;background:#284967;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.dependency{display:grid;gap:8px;margin-top:13px}.step{padding:12px;background:#f7f9fb;border:1px solid #e1e6ec;border-radius:4px}.step small{display:block;margin-bottom:6px;color:#54708b;font-size:9px;font-weight:750;letter-spacing:.09em}.step strong{display:block;font-size:12px}.step span{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.4}.arrow{text-align:center;color:#8294a6}
+@media(max-width:820px){.notes{grid-template-columns:1fr}.thead{display:none}.event{grid-template-columns:56px 1fr;gap:7px 10px;padding:12px}.event .activity,.event .owner,.event .status{grid-column:2}.event .activity{margin-top:2px}}
+@media(max-width:520px){.topbar{height:56px;padding:0 14px}main{width:calc(100% - 24px);margin:20px auto 32px}.panel{padding:16px 13px}.tabs{padding:0 14px;gap:18px}.filters{align-items:stretch}.ranges{justify-content:space-between}.range{padding:7px 8px}.filter{width:100%}.form-row{grid-template-columns:1fr}.primary{width:100%}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">GUARDVISION</div><span class="sample">SAMPLE DATA</span></header>
+<main>
+<section><p class="eyebrow">Shift handover</p><h1>Shift History &amp; Priority Notes</h1><p class="intro-copy">Previous-shift activity, priority instructions, and cross-team dependencies.</p></section>
+<section class="workspace" aria-label="Shift history and priority notes">
+<div class="tabs" role="tablist" aria-label="Feature sections">
+<button class="tab" id="history-tab" role="tab" aria-selected="true" aria-controls="history-panel" type="button">Shift history</button>
+<button class="tab" id="notes-tab" role="tab" aria-selected="false" aria-controls="notes-panel" type="button">Priority notes</button>
+</div>
+<section class="panel" id="history-panel" role="tabpanel" aria-labelledby="history-tab">
+<div class="heading"><div><h2>Previous shift activity</h2><p>Find the event context, current status, and responsible team.</p></div></div>
+<div class="filters">
+<div class="ranges" role="group" aria-label="History range">
+<button class="range" type="button" data-range="Hourly" aria-pressed="true">Hourly</button>
+<button class="range" type="button" data-range="Daily" aria-pressed="false">Daily</button>
+<button class="range" type="button" data-range="Weekly" aria-pressed="false">Weekly</button>
+<button class="range" type="button" data-range="Monthly" aria-pressed="false">Monthly</button>
+</div>
+<label><span class="sr-only" style="position:absolute;clip:rect(0,0,0,0)">Filter customer environment</span>
+<select class="filter" id="industry-filter">
+<option value="all">All customer environments</option><option>Manufacturing</option><option>Showroom</option><option>Supermarket</option><option>Hospital</option><option>Hotel</option>
+</select></label>
+</div>
+<div class="table"><div class="thead"><span>TIME</span><span>CUSTOMER / SITE</span><span>ACTIVITY</span><span>RESPONSIBLE TEAM</span><span>STATUS</span></div>
+<div id="activity-rows" aria-live="polite"></div></div>
+</section>
+<section class="panel" id="notes-panel" role="tabpanel" aria-labelledby="notes-tab" hidden>
+<div class="heading"><div><h2>Priority notes &amp; dependencies</h2><p>Keep important instructions and blocked work visible.</p></div></div>
+<div class="notes">
+<section class="box" aria-labelledby="note-heading"><h3 id="note-heading">Pinned priority note</h3>
+<div id="note-list">
+<article class="note"><div class="kicker">PINNED · TIME-LIMITED</div><h4>Site connectivity issue</h4><p>Network Engineering is checking the site connection. Device follow-up resumes after connectivity is restored.</p><div class="meta">Manufacturing · Plant 02</div></article>
+</div>
+<form class="form" id="note-form"><label for="note-input">Add a priority note</label><input id="note-input" name="note" maxlength="140" placeholder="Write a short handover instruction" required>
+<div class="form-row"><select id="note-duration" aria-label="Note duration"><option value="30">30 seconds · demo</option><option value="60">1 minute · demo</option><option value="120">2 minutes · demo</option></select><button class="primary" type="submit">Pin note</button></div>
+<p class="help">Demo durations are shortened to show automatic expiry.</p></form>
+</section>
+<section class="box" aria-labelledby="dependency-heading"><h3 id="dependency-heading">Cross-team dependency</h3>
+<div class="dependency"><div class="step"><small>NETWORK ENGINEERING</small><strong>Site connectivity issue</strong><span>Restore the connection before device follow-up.</span></div>
+<div class="arrow" aria-hidden="true">↓</div><div class="step"><small>DEVELOPMENT</small><strong>Device follow-up on hold</strong><span>Resume when the site connection returns.</span></div></div>
+<p class="help">Selected duration · Automatic unpin / expiry</p>
+</section>
+</div>
+</section>
+</section>
+</main>
+<script>
+(() => {
+"use strict";
+const activities=[
+{period:"Hourly",time:"15:10",industry:"Manufacturing",site:"Plant 02",title:"AI alert reviewed",detail:"Event context recorded for the next shift",team:"Monitoring team",status:"Handled",statusClass:"handled"},
+{period:"Hourly",time:"16:25",industry:"Showroom",site:"Site 04",title:"Device connection issue",detail:"Connection status requires follow-up",team:"Network Engineering",status:"Unresolved",statusClass:"unresolved"},
+{period:"Hourly",time:"18:05",industry:"Supermarket",site:"Store 08",title:"Site connectivity unavailable",detail:"Further device checks depend on restoration",team:"Network Engineering",status:"Attention required",statusClass:"attention"},
+{period:"Hourly",time:"19:40",industry:"Hospital",site:"Building B",title:"Device follow-up waiting on connectivity",detail:"Work resumes after the connection is restored",team:"Development",status:"Unresolved",statusClass:"unresolved"},
+{period:"Hourly",time:"20:15",industry:"Hotel",site:"North Wing",title:"Alert reviewed and closed",detail:"Resolution note retained in shift history",team:"Monitoring team",status:"Handled",statusClass:"handled"},
+{period:"Daily",time:"09:20",industry:"Manufacturing",site:"Plant 02",title:"Repeated alert pattern reviewed",detail:"Earlier observations grouped for daily review",team:"Team Leader",status:"Handled",statusClass:"handled"},
+{period:"Daily",time:"13:45",industry:"Showroom",site:"Site 04",title:"Device issue awaiting confirmation",detail:"Previous-shift note retained for follow-up",team:"Monitoring team",status:"Unresolved",statusClass:"unresolved"},
+{period:"Weekly",time:"Mon–Wed",industry:"Supermarket",site:"Store 08",title:"Connectivity incidents reviewed",detail:"Recurring site-level pattern flagged for review",team:"Network Engineering",status:"Attention required",statusClass:"attention"},
+{period:"Weekly",time:"Thu–Fri",industry:"Hospital",site:"Building B",title:"Open device follow-ups checked",detail:"Dependencies reviewed before work resumed",team:"Development",status:"Unresolved",statusClass:"unresolved"},
+{period:"Monthly",time:"Month view",industry:"Hotel",site:"North Wing",title:"Alert history consolidated",detail:"Handled and unresolved activity reviewed together",team:"Supervisor",status:"Handled",statusClass:"handled"},
+{period:"Monthly",time:"Month view",industry:"Manufacturing",site:"Plant 02",title:"Pending cross-team items reviewed",detail:"Outstanding dependencies retained for follow-up",team:"Team Leader",status:"Unresolved",statusClass:"unresolved"}
+];
+const historyTab=document.getElementById("history-tab"),notesTab=document.getElementById("notes-tab");
+const historyPanel=document.getElementById("history-panel"),notesPanel=document.getElementById("notes-panel");
+const activityRows=document.getElementById("activity-rows"),industryFilter=document.getElementById("industry-filter");
+let selectedRange="Hourly",temporaryNotes=[],noteTimer=null;
+function selectPanel(which){const selected=which==="history";historyTab.setAttribute("aria-selected",String(selected));notesTab.setAttribute("aria-selected",String(!selected));historyPanel.hidden=!selected;notesPanel.hidden=selected}
+function renderActivities(){
+const industry=industryFilter.value,filtered=activities.filter(x=>x.period===selectedRange&&(industry==="all"||x.industry===industry));
+activityRows.replaceChildren();
+if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No activity for this selection. Choose another environment or range.";activityRows.append(empty);return}
+filtered.forEach(item=>{
+const row=document.createElement("div");row.className="event";
+const time=document.createElement("div");time.className="time";time.textContent=item.time;
+const site=document.createElement("div");site.className="site";const s=document.createElement("strong");s.textContent=item.industry;const sc=document.createElement("span");sc.textContent=item.site;site.append(s,sc);
+const activity=document.createElement("div");activity.className="activity";const a=document.createElement("strong");a.textContent=item.title;const ad=document.createElement("span");ad.textContent=item.detail;activity.append(a,ad);
+const owner=document.createElement("div");owner.className="owner";owner.textContent=item.team;
+const status=document.createElement("span");status.className="status "+item.statusClass;status.textContent=item.status;
+row.append(time,site,activity,owner,status);activityRows.append(row)
+})
+}
+function renderTemporaryNotes(){
+const list=document.getElementById("note-list");list.querySelectorAll(".user-demo-note").forEach(n=>n.remove());
+temporaryNotes.forEach(note=>{const card=document.createElement("article");card.className="note user-demo-note";
+const kicker=document.createElement("div");kicker.className="kicker";kicker.textContent="TEMPORARY · "+Math.max(0,Math.ceil((note.expiresAt-Date.now())/1000))+"s left";
+const title=document.createElement("h4");title.textContent=note.text;card.append(kicker,title);list.append(card)})
+}
+function tickNotes(){const now=Date.now();temporaryNotes=temporaryNotes.filter(n=>n.expiresAt>now);renderTemporaryNotes();if(!temporaryNotes.length&&noteTimer!==null){window.clearInterval(noteTimer);noteTimer=null}}
+historyTab.addEventListener("click",()=>selectPanel("history"));notesTab.addEventListener("click",()=>selectPanel("notes"));
+document.querySelectorAll("[data-range]").forEach(button=>button.addEventListener("click",()=>{selectedRange=button.dataset.range;document.querySelectorAll("[data-range]").forEach(option=>option.setAttribute("aria-pressed",String(option===button)));renderActivities()}));
+industryFilter.addEventListener("change",renderActivities);
+document.getElementById("note-form").addEventListener("submit",event=>{event.preventDefault();const input=document.getElementById("note-input"),text=input.value.trim();if(!text)return;
+const durationSeconds=Number(document.getElementById("note-duration").value);if(![30,60,120].includes(durationSeconds))return;
+temporaryNotes.push({text,expiresAt:Date.now()+durationSeconds*1000});input.value="";selectPanel("notes");renderTemporaryNotes();if(noteTimer===null)noteTimer=window.setInterval(tickNotes,1000)});
+renderActivities();
+})();
+</script>
+</body>
+</html>
