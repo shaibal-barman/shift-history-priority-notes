@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
   <title id="title">Priority notes and dependencies</title>
-  <desc id="desc">A time-limited priority note and a dependency between Network Engineering and Development.</desc>
+  <desc id="desc">A sample time-limited priority note and a cross-team dependency using generic client and site entries.</desc>
   <rect width="1440" height="900" fill="#f5f7fa"/>
   <rect width="1440" height="74" fill="#fff"/>
   <path d="M0 73.5H1440" stroke="#dce2e9"/>
@@ -18,7 +18,7 @@
   <text x="153" y="417" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#172434">Site connectivity issue</text>
   <text x="153" y="447" font-family="Arial,sans-serif" font-size="13" fill="#516174">Network Engineering is checking the site connection.</text>
   <text x="153" y="470" font-family="Arial,sans-serif" font-size="13" fill="#516174">Device follow-up resumes after connectivity is restored.</text>
-  <text x="153" y="503" font-family="Arial,sans-serif" font-size="11" fill="#718092">Manufacturing · Plant 02</text>
+  <text x="153" y="503" font-family="Arial,sans-serif" font-size="11" fill="#718092">Client 02 · Site 04</text>
   <path d="M110 572H676" stroke="#e1e6ec"/>
   <text x="110" y="615" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#54708b">NOTE DURATION</text>
   <text x="110" y="645" font-family="Arial,sans-serif" font-size="14" fill="#172434">Selected period · Automatic unpin / expiry</text>
