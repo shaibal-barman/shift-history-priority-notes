@@ -36,7 +36,7 @@ The screens and site entries are examples recreated to explain the feature workf
 
 ## Interactive prototype
 
-Open [`prototype/index.html`](prototype/index.html) in a browser. Switch between shift history and priority notes, change the history range, filter customer environments, and add a temporary note to see its expiry behaviour.
+Download [`prototype/index.html`](prototype/index.html) and open it in a browser. Switch between shift history and priority notes, change the history range, filter customer environments, and add a temporary note to see its expiry behaviour.
 
 ## UAT and release
 
